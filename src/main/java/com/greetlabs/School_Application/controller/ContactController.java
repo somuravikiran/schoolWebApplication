@@ -1,5 +1,6 @@
 package com.greetlabs.School_Application.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import com.greetlabs.School_Application.model.Contact;
 import com.greetlabs.School_Application.service.ContactService;
@@ -8,6 +9,7 @@ import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -44,9 +46,15 @@ public class ContactController {
 //    }
 
     @RequestMapping(value="/saveMsg", method = POST)
-    public ModelAndView saveMessage(@ModelAttribute Contact contact){
-        log.info("Saving: {}", contact.getName());
+    public String saveMessage(@Valid @ModelAttribute("contact") Contact contact, Errors errors){
+        if (errors.hasErrors()){
+            log.error("contact form validation failed due to : "+ errors.toString());
+            return "contact.html";
+        }
         contactService.saveMessageDetails(contact);
-        return new ModelAndView("redirect:/contact");
+        contactService.setCounter(contactService.getCounter()+1);
+        log.info("Number of times the Contact is submitted: "+contactService.getCounter());
+        log.info("Saving: {}", contact.getName());
+        return "redirect:/contact";
     }
 }

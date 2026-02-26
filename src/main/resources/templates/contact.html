@@ -80,28 +80,32 @@ Author URL: http://w3layouts.com
                 </div>
             </div>
             <div class="form-inner-cont mt-5">
+                <ul>
+                    <li class="alert alert-danger" role="alert"
+                        th:each="error : ${#fields.errors('contact.*')}" th:text="${error}"/>
+                </ul>
                 <form th:object="${contact}" th:action="@{/saveMsg}" action="#" method="post" class="signin-form">
                     <div class="form-grids">
                         <div class="form-input">
-                            <input type="text" th:field="*{name}" name="name"  placeholder="Enter your name *"
-                                required="" />
+                            <input type="text" th:field="*{name}" placeholder="Enter your name *"
+                                />
                         </div>
                         <div class="form-input">
-                            <input type="text" th:field="*{subject}" name="subject" placeholder="Enter subject "
-                                required />
+                            <input type="text" th:field="*{subject}" placeholder="Enter subject "
+                                />
                         </div>
                         <div class="form-input">
-                            <input type="email" th:field="*{email}" name="email"  placeholder="Enter your email *"
-                                required />
+                            <input type="text" th:field="*{email}" placeholder="Enter your email *"
+                                />
                         </div>
                         <div class="form-input">
-                            <input type="text" th:field="*{mobileNum}" name="mobileNum" placeholder="Enter your Phone Number *"
-                                required />
+                            <input type="text" th:field="*{mobileNum}" placeholder="Enter your Phone Number *"
+                                />
                         </div>
                     </div>
                     <div class="form-input">
-                        <textarea th:field="*{message}" name="message" placeholder="Type your query here"
-                            required=""></textarea>
+                        <textarea th:field="*{message}" placeholder="Type your query here"
+                            ></textarea>
                     </div>
                     <div class="text-right">
                         <button type="submit" class="btn btn-style btn-primary">Send Message</button>

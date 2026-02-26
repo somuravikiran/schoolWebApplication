@@ -18,7 +18,7 @@ Author URL: http://w3layouts.com
 
 <body>
     <!--header-->
-    <div th:replace="header :: header"></div>
+    <div th:replace="~{header :: header}"></div>
     <!--/header-->
     <!--/Banner-Start-->
     <section class="bannerw3l-hnyv">
@@ -47,15 +47,8 @@ Author URL: http://w3layouts.com
                     <h4 class="title text-center">
                         <span>Apply for admission</span>
                     </h4>
-                    <div class="caption text-center mb-2">
-                        Make it more simple!
-                    </div>
                     <div class="apply-form">
-                        <form action="#" class="" method="post">
-                            <input type="text" name="text" placeholder="Your Name" required="">
-                            <input type="email" name="email" placeholder="Your Email" required="">
-                            <button class="btn btn-style btn-primary">Apply Now</button>
-                        </form>
+                            <a th:href="@{/contact}" class="btn btn-style btn-primary">Apply Now</a>
                     </div>
                 </div>
             </div>
@@ -455,7 +448,7 @@ Author URL: http://w3layouts.com
     </section>
     <!--//subscribe-->
     <!--/footer-->
-    <div th:replace="footer :: footer"></div>
+    <div th:replace="~{footer :: footer}"></div>
     <!-- //footer -->
 
     <!-- Js scripts -->
